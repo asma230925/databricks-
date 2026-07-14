@@ -115,10 +115,6 @@ select emp_name,department from Employees where department like '%s';
  
 ---
  
-**Query #1**
- 
-   -- *SELECT*
-   -- Display all employee details.
    select * from Employees;
  
 | emp_id | emp_name | department | salary | city      | experience |
@@ -140,9 +136,7 @@ select emp_name,department from Employees where department like '%s';
 | 115    | Manoj    | Finance    | 58000  | Mumbai    | 4          |
  
 ---
-**Query #2**
- 
-   -- Display only employee names and salaries.
+
    select emp_name,salary from Employees;
  
 | emp_name | salary |
@@ -164,9 +158,7 @@ select emp_name,department from Employees where department like '%s';
 | Manoj    | 58000  |
  
 ---
-**Query #3**
- 
-   -- Display employee names and departments.
+
    select emp_name,department from Employees;
  
 | emp_name | department |
@@ -188,9 +180,7 @@ select emp_name,department from Employees where department like '%s';
 | Manoj    | Finance    |
  
 ---
-**Query #4**
- 
-   -- Display all employees from the IT department.
+
    select  emp_name,department from Employees where department='IT';
  
 | emp_name | department |
@@ -202,9 +192,7 @@ select emp_name,department from Employees where department like '%s';
 | Kavya    | IT         |
  
 ---
-**Query #5**
- 
-   -- Display employee names and experience.
+
    select emp_name,experience from Employees;
  
 | emp_name | experience |
@@ -226,10 +214,7 @@ select emp_name,department from Employees where department like '%s';
 | Manoj    | 4          |
  
 ---
-**Query #6**
- 
-   -- WHERE
-   -- Find employees with salary greater than 70000.
+
    select emp_name,salary from Employees where salary>70000;
  
 | emp_name | salary |
@@ -242,9 +227,7 @@ select emp_name,department from Employees where department like '%s';
 | Kavya    | 97000  |
  
 ---
-**Query #7**
- 
-   -- Find employees working in Hyderabad.
+
    select  emp_name,city from Employees where city='Hyderabad';
  
 | emp_name | city      |
@@ -255,9 +238,7 @@ select emp_name,department from Employees where department like '%s';
 | Kavya    | Hyderabad |
  
 ---
-**Query #8**
- 
-   -- Find employees with experience less than 4 years.
+
    select emp_name,experience from Employees where experience < 4;
  
 | emp_name | experience |
@@ -270,9 +251,7 @@ select emp_name,department from Employees where department like '%s';
 | Tarun    | 2          |
  
 ---
-**Query #9**
- 
-   -- Find employees from Finance department
+
    select emp_name,department from Employees where department='Finance';
  
 | emp_name | department |
@@ -283,9 +262,7 @@ select emp_name,department from Employees where department like '%s';
 | Manoj    | Finance    |
  
 ---
-**Query #10**
- 
-   -- Find employees whose salary is equal to 52000.
+
    select emp_name,salary from Employees where salary =52000;
  
 | emp_name | salary |
@@ -293,10 +270,7 @@ select emp_name,department from Employees where department like '%s';
 | Vikas    | 52000  |
  
 ---
-**Query #11**
- 
-   -- GROUP BY
-   -- Find total salary department-wise.
+
    select department,sum(salary) as total_salary from Employees group by department;
  
 | department | total_salary |
@@ -307,9 +281,7 @@ select emp_name,department from Employees where department like '%s';
 | Sales      | 155000       |
  
 ---
-**Query #12**
- 
-   -- Find average salary in each department.
+
    select department,avg(salary) as Avg_salary from Employees group by department;
  
 | department | Avg_salary |
@@ -320,9 +292,7 @@ select emp_name,department from Employees where department like '%s';
 | Sales      | 51666.6667 |
  
 ---
-**Query #13**
- 
-   -- Count employees in each city.
+
    select count(emp_name)as Employee_count,city from Employees group by city;
  
 | Employee_count | city      |
@@ -334,9 +304,7 @@ select emp_name,department from Employees where department like '%s';
 | 3              | Mumbai    |
  
 ---
-**Query #14**
- 
-   -- Find maximum salary in each department.
+
    select department,max(salary)as max_salary from Employees group by department;
  
 | department | max_salary |
@@ -347,9 +315,7 @@ select emp_name,department from Employees where department like '%s';
 | Sales      | 61000      |
  
 ---
-**Query #15**
- 
-   -- Find minimum experience department-wise.
+
    select department,min(experience) as min_experience from Employees group by department;
  
 | department | min_experience |
@@ -360,10 +326,7 @@ select emp_name,department from Employees where department like '%s';
 | Sales      | 2              |
  
 ---
-**Query #16**
- 
-   -- HAVING
-   -- Find departments having more than 3 employees.
+
    select department,count(emp_name) as employee_count from Employees group by department having employee_count > 3;
  
 | department | employee_count |
@@ -372,9 +335,7 @@ select emp_name,department from Employees where department like '%s';
 | Finance    | 4              |
  
 ---
-**Query #17**
- 
-   -- Find departments where average salary is greater than 60000.
+
    select department,avg(salary) as avg_greaterthan_60k from Employees group by department having avg(salary)>60000;
  
 | department | avg_greaterthan_60k |
@@ -383,9 +344,7 @@ select emp_name,department from Employees where department like '%s';
 | Finance    | 76000.0             |
  
 ---
-**Query #18**
- 
-   -- Find cities having more than 2 employees.
+
    select city,count(emp_name) as emp_count from Employees group by city having emp_count >2;
  
 | city      | emp_count |
@@ -396,9 +355,7 @@ select emp_name,department from Employees where department like '%s';
 | Mumbai    | 3         |
  
 ---
-**Query #19**
- 
-   -- Find departments where total salary is greater than 200000.
+
    select department,sum(salary) as total_salary from Employees group by department having sum(salary)>200000;
  
 | department | total_salary |
@@ -407,9 +364,7 @@ select emp_name,department from Employees where department like '%s';
 | Finance    | 304000       |
  
 ---
-**Query #20**
- 
-   -- Find departments where maximum salary is above 90000.
+
    select department,max(salary) as max_salary from Employees group by department having max(salary)>90000;
  
 | department | max_salary |
@@ -418,26 +373,12 @@ select emp_name,department from Employees where department like '%s';
 | Finance    | 91000      |
  
 ---
-**Query #21**
- 
-   /*
-   -- TOP
-   -- Display top 5 highest paid employees.
+
    select TOP 5 emp_name,salary from Employees order by salary desc;
-   -- Display top 3 employees with highest experience.
    select TOP 3 emp_name,experience from Employees order by experience desc;
-   -- Display top 2 salaries from Finance department.
    select TOP 2 salary,department from Employees where department='Finance' order by salary DESC;
-   -- Display top 4 employees from Hyderabad.
    select TOP 4 emp_name,city from Employees where city='Hyderabad';
-   -- Display top 1 highest salary employee.
    select TOP 1 emp_name,salary from Employees order by salary desc;
-   
-   */
-   
-   
-   -- DISTINCT
-   -- Display distinct department names.
    select distinct department from Employees;
  
 | department |
@@ -448,9 +389,7 @@ select emp_name,department from Employees where department like '%s';
 | Sales      |
  
 ---
-**Query #22**
- 
-   -- Display distinct city names.
+
     select distinct city from Employees;
  
 | city      |
@@ -462,9 +401,7 @@ select emp_name,department from Employees where department like '%s';
 | Mumbai    |
  
 ---
-**Query #23**
- 
-   -- Display distinct salary values.
+
    select distinct salary from Employees;
  
 | salary |
@@ -486,9 +423,7 @@ select emp_name,department from Employees where department like '%s';
 | 58000  |
  
 ---
-**Query #24**
- 
-   -- Display distinct combinations of department and city.
+
    select distinct department,city from Employees;
  
 | department | city      |
@@ -507,9 +442,7 @@ select emp_name,department from Employees where department like '%s';
 | Sales      | Chennai   |
  
 ---
-**Query #25**
- 
-   -- Display distinct experience values.
+
    select distinct experience from Employees;
  
 | experience |
@@ -524,10 +457,7 @@ select emp_name,department from Employees where department like '%s';
 | 9          |
  
 ---
-**Query #26**
- 
-   -- COMPARISON OPERATORS
-   -- Find employees with salary >= 80000.
+
    select emp_name,salary from Employees where salary>=80000;
  
 | emp_name | salary |
@@ -538,9 +468,7 @@ select emp_name,department from Employees where department like '%s';
 | Kavya    | 97000  |
  
 ---
-**Query #27**
- 
-   -- Find employees with experience <= 3.
+
    select emp_name,experience from Employees where experience <= 3;
  
 | emp_name | experience |
@@ -553,9 +481,7 @@ select emp_name,department from Employees where department like '%s';
 | Tarun    | 2          |
  
 ---
-**Query #28**
- 
-   -- Find employees whose salary <> 45000.
+
    select emp_name,salary from Employees where salary<>45000;
  
 | emp_name | salary |
@@ -576,9 +502,7 @@ select emp_name,department from Employees where department like '%s';
 | Manoj    | 58000  |
  
 ---
-**Query #29**
- 
-   -- Find employees with salary < 50000.
+
    select emp_name,salary from Employees where salary<50000;
  
 | emp_name | salary |
@@ -589,9 +513,7 @@ select emp_name,department from Employees where department like '%s';
 | Tarun    | 46000  |
  
 ---
-**Query #30**
- 
-   -- Find employees with experience > 5.
+
    select emp_name,experience from Employees where experience > 5;
  
 | emp_name | experience |
@@ -602,10 +524,7 @@ select emp_name,department from Employees where department like '%s';
 | Kavya    | 9          |
  
 ---
-**Query #31**
- 
-   -- LOGICAL OPERATORS
-   -- Find employees from IT department AND salary greater than 70000.
+
    select emp_name,department,salary from Employees where department='IT' and salary >70000;
  
 | emp_name | department | salary |
@@ -616,9 +535,7 @@ select emp_name,department from Employees where department like '%s';
 | Kavya    | IT         | 97000  |
  
 ---
-**Query #32**
- 
-   -- Find employees from Hyderabad OR Bangalore.
+
    select emp_name,city from Employees where city='Hyderabad' OR city='Bangalore';
  
 | emp_name | city      |
@@ -632,9 +549,7 @@ select emp_name,department from Employees where department like '%s';
 | Kavya    | Hyderabad |
  
 ---
-**Query #33**
- 
-   -- Find employees from HR department AND experience less than 3.
+
    select emp_name,department,experience from Employees where department='HR' and experience < 3;
  
 | emp_name | department | experience |
@@ -642,9 +557,7 @@ select emp_name,department from Employees where department like '%s';
 | Aman     | HR         | 2          |
  
 ---
-**Query #34**
- 
-   -- Find employees with salary greater than 60000 OR experience greater than 6.
+
    select emp_name,salary,experience from Employees where experience>6 or salary >60000;
  
 | emp_name | salary | experience |
@@ -659,9 +572,7 @@ select emp_name,department from Employees where department like '%s';
 | Kavya    | 97000  | 9          |
  
 ---
-**Query #35**
- 
-   -- Find employees NOT from Sales department.
+
    select emp_name,department from Employees where not department= 'Sales';
  
 | emp_name | department |
@@ -680,11 +591,7 @@ select emp_name,department from Employees where department like '%s';
 | Manoj    | Finance    |
  
 ---
-**Query #36**
- 
-   -- IN AND NOT IN
-   
-   -- Find employees working in ('Hyderabad', 'Mumbai').
+
    select emp_name, city from Employees where city in ('Hyderabad', 'Mumbai');
  
 | emp_name | city      |
@@ -698,9 +605,7 @@ select emp_name,department from Employees where department like '%s';
 | Manoj    | Mumbai    |
  
 ---
-**Query #37**
- 
-   -- Find employees whose department IN ('IT', 'Finance').
+
    select emp_name, department from Employees where department in ('IT', 'Finance');
  
 | emp_name | department |
@@ -716,9 +621,7 @@ select emp_name,department from Employees where department like '%s';
 | Manoj    | Finance    |
  
 ---
-**Query #38**
- 
-   -- Find employees whose city NOT IN ('Chennai', 'Pune').
+
    select emp_name, city from Employees where city not in ('Chennai', 'Pune');
  
 | emp_name | city      |
@@ -735,9 +638,7 @@ select emp_name,department from Employees where department like '%s';
 | Manoj    | Mumbai    |
  
 ---
-**Query #39**
- 
-   -- Find employees whose salary IN (45000, 75000, 91000).
+
    select emp_name, salary from Employees where salary in (45000, 75000, 91000);
  
 | emp_name | salary |
@@ -747,9 +648,7 @@ select emp_name,department from Employees where department like '%s';
 | Ravi     | 91000  |
  
 ---
-**Query #40**
- 
-   -- Find employees whose department NOT IN ('HR', 'Sales').
+
    select emp_name, department from Employees where department not in ('HR', 'Sales');
  
 | emp_name | department |
@@ -765,11 +664,7 @@ select emp_name,department from Employees where department like '%s';
 | Manoj    | Finance    |
  
 ---
-**Query #41**
- 
-   -- BETWEEN
-   
-   -- Find employees with salary BETWEEN 50000 AND 80000.
+
    select emp_name, salary from Employees where salary between 50000 and 80000;
  
 | emp_name | salary |
@@ -783,9 +678,7 @@ select emp_name,department from Employees where department like '%s';
 | Manoj    | 58000  |
  
 ---
-**Query #42**
- 
-   -- Find employees with experience BETWEEN 3 AND 6.
+
    select emp_name, experience from Employees where experience between 3 and 6;
  
 | emp_name | experience |
@@ -801,9 +694,7 @@ select emp_name,department from Employees where department like '%s';
 | Manoj    | 4          |
  
 ---
-**Query #43**
- 
-   -- Find employees whose emp_id BETWEEN 105 AND 112.
+
    select emp_id, emp_name from Employees where emp_id between 105 and 112;
  
 | emp_id | emp_name |
@@ -818,9 +709,7 @@ select emp_name,department from Employees where department like '%s';
 | 112    | Nisha    |
  
 ---
-**Query #44**
- 
-   -- Find employees with salary NOT BETWEEN 40000 AND 60000.
+
    select emp_name, salary from Employees where salary not between 40000 and 60000;
  
 | emp_name | salary |
@@ -836,9 +725,7 @@ select emp_name,department from Employees where department like '%s';
 | Kavya    | 97000  |
  
 ---
-**Query #45**
- 
-   -- Find employees with experience BETWEEN 2 AND 4.
+
    select emp_name, experience from Employees where experience between 2 and 4;
  
 | emp_name | experience |
@@ -854,10 +741,7 @@ select emp_name,department from Employees where department like '%s';
 | Manoj    | 4          |
  
 ---
-**Query #46**
- 
-   -- LIKE OPERATOR
-   -- Find employees whose names start with 'R'.
+
     select emp_name from Employees where emp_name like 'R%';
  
 | emp_name |
@@ -866,9 +750,7 @@ select emp_name,department from Employees where department like '%s';
 | Ravi     |
  
 ---
-**Query #47**
- 
-   -- Find employees whose names end with 'a'.
+
    select emp_name from Employees where emp_name like '%a';
  
 | emp_name |
@@ -881,9 +763,7 @@ select emp_name,department from Employees where department like '%s';
 | Kavya    |
  
 ---
-**Query #48**
- 
-   -- Find employees whose names contain 'v'.
+
    select emp_name from Employees where emp_name like '%v%';
  
 | emp_name |
@@ -894,9 +774,7 @@ select emp_name,department from Employees where department like '%s';
 | Kavya    |
  
 ---
-**Query #49**
- 
-   -- Find employees whose city starts with 'B'.
+
    select emp_name,city from Employees where city like 'B%';
  
 | emp_name | city      |
@@ -906,9 +784,7 @@ select emp_name,department from Employees where department like '%s';
 | Nisha    | Bangalore |
  
 ---
-**Query #50**
- 
-   -- Find employees whose department ends with 's'.
+
    select emp_name,department from Employees where department like '%s';
  
 | emp_name | department |
